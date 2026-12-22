@@ -1,0 +1,96 @@
+@font-face{font-family:Manrope;src:url(font.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--milk:#f4f1ea;--pine:#14251f;--gold:#bba27a;--wood:#987b60;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--milk);color:#191b19;font:clamp(16px,1.12vw,22px)/1.7 Manrope,Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;transition:.35s}
+button{border:none;background:none;font:inherit;padding:0}
+a:hover,button:hover{color:var(--gold)}
+header,aside,.controls,.brand,nav,footer{display:flex;align-items:center;justify-content:space-between}
+header{position:fixed;inset:0 0 auto;color:white;z-index:5;padding:0 5%;height:100px;border-bottom:1px solid #ffffff40;transition:.5s;font-size:clamp(14px,1vw,19px)}
+header.dark,header.open{background:var(--pine);height:72px}
+.brand{font:normal clamp(24px,2.1vw,46px) Georgia,serif;letter-spacing:.19em;gap:12px}
+.brand img{width:1.55em}
+nav{gap:2.4vw}
+.book{border:1px solid #ffffffa6;padding:11px 22px}
+.book:hover,.controls button:hover{background:var(--milk);color:var(--pine)}
+#menu{display:none}
+.full{height:100svh;min-height:570px;display:grid;align-items:center;padding:0 8%;position:relative;overflow:hidden;isolation:isolate;color:white;background:var(--pine)}
+.back,canvas,.full:after{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+canvas{z-index:-1;pointer-events:none}
+.full:after{content:'';z-index:-2;background:linear-gradient(90deg,rgba(7,20,27,.73),transparent 82%),linear-gradient(#07162266,transparent 35%,#06141614 63%,#03151999)}
+.back img,figure img{width:100%;height:100%;object-fit:cover;display:block}
+.back img{filter:saturate(.66);animation:zoom 22s ease-out both}
+@keyframes zoom{from{transform:scale(1.01)}to{transform:scale(1.11)}}
+small,aside a{display:flex;gap:18px;align-items:center;font-size:clamp(11px,.82vw,16px);text-transform:uppercase;letter-spacing:.21em}
+small:before{content:'';width:48px;height:1px;background:var(--wood)}
+.full small:before,#offer small:before{background:var(--gold)}
+h1,h2{font:400 clamp(46px,5vw,110px)/1.03 'Times New Roman',serif;letter-spacing:-.045em;margin:.42em 0}
+h1{font-size:min(7.7vw,12vh);margin:.26em 0;line-height:.96}
+em{font-weight:400;color:#ead6b4}
+.full p{font-size:clamp(17px,1.3vw,26px);max-width:27em;line-height:1.55}
+.cta{display:inline-flex;align-items:center;gap:38px;justify-content:center;padding:17px 30px;background:var(--pine);color:white;margin-top:1.1em;font-size:clamp(15px,1.05vw,21px)}
+.cta:after{content:'⟶';font:24px/1 Arial}
+.full .cta,#offer .cta{background:var(--milk);color:var(--pine)}
+.cta:hover,.full .cta:hover,#offer .cta:hover{background:var(--gold);color:#101910;gap:49px}
+aside{position:absolute;bottom:5%;left:5%;right:5%}
+aside span{font-size:24px}
+.controls{gap:16px;font-size:14px;letter-spacing:.1em;justify-content:flex-end}
+i{width:85px;height:1px;background:currentColor;opacity:.7}
+.controls button{width:50px;height:50px;border-radius:50%;border:1px solid;font:24px Arial}
+.controls button:first-of-type{margin-left:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;padding:8vw}
+.split>*{min-width:0}
+figure{margin:0;height:44vw;overflow:hidden}
+.detail{width:69%;display:block;margin:2em 0 0 auto}
+sub{display:block;text-align:right;font-size:12px}
+#rooms,#plan{background:#e8e4da;grid-template-columns:4fr 6fr}
+#rooms figure{height:32vw;touch-action:pan-y}
+#rooms .controls{margin-top:20px}
+#rooms button:hover{color:#755339}
+.tabs{display:flex;gap:2em;margin:2em 0}
+.tabs button{border-bottom:1px solid transparent}
+.tabs [aria-pressed=true],.line{border-bottom:1px solid}
+.line{display:inline-block;margin-top:1em}
+#spa{clip-path:inset(var(--mask,0%) round 0px)}
+#offer,footer{background:var(--pine);color:var(--milk)}
+#offer figure{height:54vw}
+details{border-top:1px solid #ffffff45;padding:14px 0}
+summary{cursor:pointer;color:#ead6b4;list-style:none}
+summary:after{content:'+';float:right}
+[open] summary:after{content:'−'}
+.proof{text-align:center;padding:8vw 6%}
+.proof small{justify-content:center}
+.proof small:before{display:none}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+label{min-width:0;font-size:14px}
+input,select{width:100%;background:none;color:inherit;display:block;border:none;border-bottom:1px solid var(--wood);font:16px Manrope;padding:12px 0;height:52px;border-radius:0}
+form output{grid-column:1/-1}
+footer{padding:5%;align-items:flex-start;font-size:clamp(13px,1vw,20px);gap:30px;flex-wrap:wrap}
+@media(max-width:1050px){
+header{height:76px}#menu{display:block;font-size:23px;margin-left:20px}.book{margin-left:auto}
+nav{display:none}.open nav{display:grid;position:absolute;inset:100% 0 auto;padding:24px 6%;background:var(--pine);font-size:18px}
+.split{padding:8vw 5%;gap:5vw}h1{font-size:10vw}figure,#rooms figure{height:58vw}
+form .cta{grid-column:1/-1}#rooms,#plan{grid-template-columns:1fr 1fr}#offer figure{height:85vw}
+}
+@media(max-width:720px){
+header,header.dark,header.open{height:66px}.brand{font-size:18px;gap:6px}.book{padding:7px 9px;font-size:12px}#menu{margin-left:12px}
+.full{padding:0 6%;min-height:530px}.full:after{background:linear-gradient(#07142180,#07172266 65%,#071421aa)}
+#top .back img{object-position:62% center}
+h1{font-size:11.55vw;margin:.43em 0}h2{font-size:12vw}.full p{font-size:15px}small{font-size:10px;gap:10px;letter-spacing:.15em}
+.cta{padding:14px 22px;margin-top:12px}
+aside a{font-size:0}.controls{gap:10px}.controls button{width:42px;height:42px}i{width:54px}
+.split,#rooms,#plan,.proof{grid-template-columns:100%;padding:65px 6%;gap:34px}
+figure,#rooms figure,#offer figure{height:84vw}#hotel figure{order:2}.detail{width:78%}
+#rooms figure{height:61vw}.tabs{margin:22px 0}form{gap:20px 12px}footer{display:grid;padding:48px 6%}
+}
+@media(max-width:370px){.brand img{display:none}.full p{font-size:13px}form{grid-template-columns:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+form .cta{grid-column:1/-1;justify-self:start}
+.full article{text-shadow:0 2px 16px #07141fcc}
+.cta{text-shadow:none}
+@media(max-width:850px){.full:after{background:linear-gradient(#07142188,#07172299 58%,#07142188)}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+#offer{animation:tone linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+@keyframes tone{from{background:#463c31}to{background:#14251f}}
+}}
